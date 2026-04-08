@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kulafura</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Kulafura</h1>
+<p>Download files from each category:</p>
+
+<div class="category">
+<h2>GPack</h2>
+<ul id="gpackList"></ul>
+</div>
+
+<div class="category">
+<h2>BloodFX</h2>
+<ul id="bloodfxList"></ul>
+</div>
+
+<div class="category">
+<h2>SoundPack</h2>
+<ul id="soundpackList"></ul>
+</div>
+
+<script>
+// List your files here
+const files = {
+    gpack: ["files/gpack/sample1.gpack","files/gpack/sample2.gpack"],
+    bloodfx: ["files/bloodfx/sample1.bfx","files/bloodfx/sample2.bfx"],
+    soundpack: ["files/soundpack/sample1.mp3","files/soundpack/sample2.mp3"]
+};
+
+function loadFiles(category){
+    const list = document.getElementById(category + "List");
+    files[category].forEach(f => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = f;
+        a.textContent = f.split("/").pop();
+        a.download = f.split("/").pop();
+        li.appendChild(a);
+        list.appendChild(li);
+    });
+}
+
+["gpack","bloodfx","soundpack"].forEach(loadFiles);
+</script>
+</body>
+</html>
